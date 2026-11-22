@@ -1,0 +1,82 @@
+{
+  "mode": "full",
+  "n_cells": 336,
+  "guardrails": {
+    "max_root_residual": 4.324956937530703e-14,
+    "max_smarr_rel_err": 3.1530333899354446e-14,
+    "max_latency_ms": 0.34351800000820276,
+    "baseline_D4_reproduced": true,
+    "all_passed": true
+  },
+  "per_dimension": {
+    "4": {
+      "primary_B_unbounded_spin": 0,
+      "chi_max_admissible": 0.5,
+      "r_ph_over_r_h": 1.5,
+      "has_stable_circular_orbit": true,
+      "temperature_M1": 0.03978873577297384,
+      "entropy_M1": 12.56637061435917
+    },
+    "5": {
+      "primary_B_unbounded_spin": 0,
+      "chi_max_admissible": 1.0,
+      "r_ph_over_r_h": 1.4142135623730951,
+      "has_stable_circular_orbit": false,
+      "temperature_M1": 0.17274707473566775,
+      "entropy_M1": 3.859206690977427
+    },
+    "6": {
+      "primary_B_unbounded_spin": 1,
+      "chi_max_admissible": 4.0,
+      "r_ph_over_r_h": 1.3572088082974532,
+      "has_stable_circular_orbit": false,
+      "temperature_M1": 0.30544352885542864,
+      "entropy_M1": 2.4554457015685776
+    },
+    "7": {
+      "primary_B_unbounded_spin": 1,
+      "chi_max_admissible": 4.0,
+      "r_ph_over_r_h": 1.3160740129524924,
+      "has_stable_circular_orbit": false,
+      "temperature_M1": 0.4218301030679226,
+      "entropy_M1": 1.8964981260979017
+    },
+    "8": {
+      "primary_B_unbounded_spin": 1,
+      "chi_max_admissible": 4.0,
+      "r_ph_over_r_h": 1.2847351571234393,
+      "has_stable_circular_orbit": false,
+      "temperature_M1": 0.523639124003365,
+      "entropy_M1": 1.5914267959243973
+    },
+    "9": {
+      "primary_B_unbounded_spin": 1,
+      "chi_max_admissible": 4.0,
+      "r_ph_over_r_h": 1.2599210498948732,
+      "has_stable_circular_orbit": false,
+      "temperature_M1": 0.6139869254449605,
+      "entropy_M1": 1.3960278657752856
+    },
+    "10": {
+      "primary_B_unbounded_spin": 1,
+      "chi_max_admissible": 4.0,
+      "r_ph_over_r_h": 1.2396984933656168,
+      "has_stable_circular_orbit": false,
+      "temperature_M1": 0.6953896445867399,
+      "entropy_M1": 1.258287359916037
+    },
+    "11": {
+      "primary_B_unbounded_spin": 1,
+      "chi_max_admissible": 4.0,
+      "r_ph_over_r_h": 1.2228445449938519,
+      "has_stable_circular_orbit": false,
+      "temperature_M1": 0.7697021849817913,
+      "entropy_M1": 1.154847818068643
+    }
+  },
+  "hypothesis_verdict": {
+    "H0_rejected_by_primary_metric": true,
+    "secondary_ISCO_support": true,
+    "valid_only_if_guardrails_passed": true
+  }
+}

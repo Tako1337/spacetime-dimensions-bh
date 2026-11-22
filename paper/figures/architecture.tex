@@ -1,0 +1,32 @@
+% Architecture of the testbed (TikZ, included by sections/02_methodology.tex).
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  box/.style={draw, rounded corners=1pt, fill=blue!12, font=\scriptsize\ttfamily,
+              align=center, minimum width=2.45cm, minimum height=0.5cm, inner sep=2pt},
+  store/.style={draw, fill=purple!12, font=\scriptsize\ttfamily, align=center,
+                minimum width=2.45cm, minimum height=0.5cm, inner sep=2pt},
+  mp/.style={draw, circle, fill=orange!45, font=\tiny\bfseries, inner sep=0.8pt},
+  flow/.style={-{Stealth[length=1.5mm]}, thick}
+]
+\node[box]   (cfg)   at (0,0)      {config.yaml};
+\node[box]   (bench) at (3.0,0)    {benchmark.py};
+\node[box]   (phys)  at (6.0,0)    {physics.py};
+\node[box]   (coll)  at (0,-1.1)   {collect.py};
+\node[store] (raw)   at (3.0,-1.1) {data/raw};
+\node[box]   (proc)  at (6.0,-1.1) {process\_data.py};
+\node[store] (pdata) at (6.0,-2.2) {data/processed};
+\node[box]   (viz)   at (3.0,-2.2) {visualize.py};
+\node[store] (out)   at (0,-2.2)   {figures, tables};
+\draw[flow] (cfg) -- (bench);
+\draw[flow] (bench) -- (phys);
+\draw[flow] (cfg) -- (coll);
+\draw[flow] (coll) -- (raw);
+\draw[flow] (raw) -- (proc);
+\draw[flow] (proc) -- (pdata);
+\draw[flow] (pdata) -- (viz);
+\draw[flow] (viz) -- (out);
+\node[mp] (mp1) at (2.45,0.5)   {MP1};
+\node[mp] (mp2) at (3.55,0.5)   {MP2};
+\node[mp] (mp3) at (-0.95,-1.1) {MP3};
+\node[mp] (mp4) at (7.0,-0.55)  {MP4};
+\end{tikzpicture}
