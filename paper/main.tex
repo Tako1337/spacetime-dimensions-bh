@@ -1,0 +1,77 @@
+% Paper draft (Task 4). Template: IEEE conference (IEEEtran), 4 pages including references.
+% Build in Overleaf: main document main.tex, compiler pdfLaTeX, bibliography via BibTeX
+% (Overleaf runs BibTeX automatically; compile twice if a reference shows as ??).
+% To switch to ACM: replace the \documentclass line with \documentclass[sigconf]{acmart},
+% remove the IEEEtran-only commands (\IEEEauthorblockN/A, \IEEEPARstart, \IEEEkeywords)
+% and use \author/\affiliation instead.
+\documentclass[conference]{IEEEtran}
+
+% ---- packages -------------------------------------------------------------
+\usepackage{cite}                 % numeric citations [1], [2]--[4]
+\usepackage{amsmath,amssymb}      % mathematics
+\usepackage{graphicx}             % figures
+\usepackage{booktabs}             % tables
+\usepackage{xcolor}
+\usepackage{tikz}                 % architecture figure
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}  % cross-references (\autoref); load last
+
+% \autoref names in IEEE style
+\renewcommand{\sectionautorefname}{Section}
+\renewcommand{\subsectionautorefname}{Section}
+\renewcommand{\figureautorefname}{Fig.}
+\renewcommand{\tableautorefname}{Table}
+\renewcommand{\equationautorefname}{Eq.}
+
+% ---- numbers produced by the code (python -m src.paper_tables) -------------
+\input{tables/macros}
+
+\begin{document}
+
+\title{Spacetime Dimensionality and Black-Hole Properties:\\
+A Computational Benchmark}
+
+\author{\IEEEauthorblockN{Talgat Bakytuly}
+\IEEEauthorblockA{\textit{[Department, University -- fill in]}\\
+\relax [City, Country]}
+\and
+\IEEEauthorblockN{Amirlan Dauletuly}
+\IEEEauthorblockA{\textit{[Department, University -- fill in]}\\
+\relax [City, Country]}}
+
+\maketitle
+
+\begin{abstract}
+Black holes in more than four spacetime dimensions differ qualitatively from
+their four-dimensional counterparts: a rotating horizon exists only below a
+spin bound for $D=4$ and $D=5$, whereas the single-spin Myers--Perry family has
+no such bound for $D\ge6$. We present a small, executable, guard-railed
+benchmark that recomputes this pattern for $D=4$--$11$ from the Tangherlini and
+Myers--Perry solutions. A primary metric $B(D)$, the existence of a horizon at a
+spin eight times the four-dimensional limit, rejects the null hypothesis that
+dimensions $D\ge5$ behave like $D=4$: $B(4)=B(5)=0$ and $B(D)=1$ for
+$D=6,\dots,11$. Four guardrails (root residual, Smarr relation, $D=4$
+baseline, computation time) pass in all \NCellsFull{} evaluated cells, with a
+maximum root residual of \GrResidual{}. A timed run of the orbit-stability scan
+(\NRecords{} records in \NCells{} workload cells) gives a log--log latency
+slope of \SlopeBase{} for the baseline and median latencies of
+\RatioMin{}--\RatioMax{} times the baseline for $D\ge5$ at $N=\NRef{}$ grid
+points on the machine used. The results reproduce known analytic facts and are
+not observational evidence for extra dimensions. Code, data and a Docker
+recipe are in a GitHub repository.
+\end{abstract}
+
+\begin{IEEEkeywords}
+higher-dimensional black holes, Tangherlini, Myers--Perry, computational
+experiment, reproducibility, benchmark
+\end{IEEEkeywords}
+
+\input{sections/01_introduction}
+\input{sections/02_methodology}
+\input{sections/03_results_discussion}
+\input{sections/04_limitations_conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
