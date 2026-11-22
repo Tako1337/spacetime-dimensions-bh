@@ -1,0 +1,54 @@
+\section{Introduction}
+
+\IEEEPARstart{I}{n} four dimensions, the vacuum black holes of general
+relativity are the Schwarzschild solution and its rotating generalisation,
+the Kerr solution~\cite{kerr1963}. A Kerr horizon exists only below a bound on
+the angular momentum; beyond it a naked singularity would remain, which the
+cosmic censorship conjecture~\cite{penrose1969} excludes. Gravity can also be
+studied in $D>4$ dimensions, a setting suggested by unification programmes
+such as string theory. Tangherlini gave the static solution~\cite{tangherlini1963}
+and Myers and Perry its rotating generalisation with one angular
+momentum~\cite{myers1986}. The review by Emparan and Reall~\cite{emparan2008}
+shows that higher-dimensional black holes differ in qualitative ways: horizons
+need not be spherical, as in the five-dimensional black ring~\cite{emparan2002ring},
+and for $D\ge6$ the single-spin Myers--Perry solutions admit arbitrarily fast
+rotation (the \emph{ultraspinning} regime), whose stability has been
+questioned~\cite{emparan2003}.
+
+Black holes are no longer hypothetical: gravitational waves from a binary merger~\cite{abbott2016} and the shadow of the M87 black hole~\cite{eht2019} agree with four-dimensional general relativity, while the dimensionality of spacetime remains untested at these scales. Computational work on these solutions is usually embedded in larger numerical
+relativity codes, where a wrong normalisation of the mass or spin parameter is
+hard to isolate. The Hawking temperature~\cite{hawking1975} and the Smarr
+relation~\cite{smarr1973} provide independent consistency conditions that are
+rarely reported alongside the horizon computation itself.
+
+These statements are established analytically, but they are spread over
+derivations with different normalisations of the mass and spin parameters, so
+silent mistakes are easy when they are re-implemented. We take a compact,
+versioned and executable check with explicit failure criteria as the gap
+addressed here. We implement the horizon conditions, define a primary metric
+$B(D)$, and add guardrails and a $D=4$ baseline that decide whether a result
+may be trusted (\autoref{fig:architecture}). A timed benchmark of the orbit
+scan characterises the computational cost. Four research questions guide the
+work. RQ1 and RQ2 are answered from the literature: how the horizon structure
+and the spin bound (RQ1), and the orbital and thermodynamic properties (RQ2),
+depend on $D$. RQ3 and RQ4 are answered by the experiment: whether the exact
+solutions reject the hypothesis that $D\ge5$ behaves like $D=4$
+(\autoref{sec:hypotheses}), and how the latency of the orbit scan scales with
+$D$ and the workload.
+
+The contributions are:
+\begin{itemize}
+\item an executable testbed for the Tangherlini and Myers--Perry horizon
+conditions for $D=4$--$11$ with a primary metric, four guardrails and a
+baseline (\autoref{sec:method});
+\item a numerical confirmation that the spin bound exists for $D=4,5$ and is
+absent for $D=6$--$11$ (\autoref{tab:physics});
+\item a latency characterisation of the orbit scan with warm-up handling,
+tail percentiles and bootstrap intervals (\autoref{tab:latency},
+\autoref{fig:latency});
+\item a reproducibility package: pinned versions, a configuration file,
+tests, continuous integration and a container recipe.
+\end{itemize}
+\autoref{sec:method} describes the method (models in \autoref{sec:models}, hypotheses in \autoref{sec:hypotheses}, protocol in \autoref{sec:protocol}, statistics in \autoref{sec:stats}), \autoref{sec:results} reports and
+discusses the results, and \autoref{sec:limits} states the limitations and
+concludes.

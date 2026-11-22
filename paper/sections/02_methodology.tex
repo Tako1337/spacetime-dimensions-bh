@@ -1,0 +1,144 @@
+\section{Methodology}
+\label{sec:method}
+
+The design is mixed-methods. A literature synthesis (RQ1, RQ2) supplies the
+models and the expected behaviour; a computational experiment (RQ3, RQ4)
+evaluates exact solutions under fixed conditions, because extra dimensions are
+not directly observable. We use units $G=c=\hbar=k_B=1$ and $M=1$.
+
+\subsection{Spacetime models}
+\label{sec:models}
+
+The static Schwarzschild--Tangherlini solution~\cite{tangherlini1963} has the
+metric function and horizon radius of \autoref{eq:tangherlini},
+\begin{equation}
+f(r)=1-\frac{\mu}{r^{D-3}},\qquad r_h=\mu^{1/(D-3)},
+\label{eq:tangherlini}
+\end{equation}
+where $\mu=16\pi M/[(D-2)\Omega_{D-2}]$ and $\Omega_{D-2}$ is the area of the
+unit $(D-2)$-sphere; for $D=4$, $\mu=2M$. The photon sphere lies at
+$r_{\mathrm{ph}}/r_h=((D-1)/2)^{1/(D-3)}$, the entropy is $S=A/4$ and the
+Hawking temperature~\cite{hawking1975} is $T_H=(D-3)/(4\pi r_h)$. The
+Myers--Perry solution~\cite{myers1986} with one nonzero angular momentum
+$J=2Ma/(D-2)$ has its horizon at the positive root $r_h$ of
+\autoref{eq:horizon},
+\begin{equation}
+r^{D-5}\left(r^{2}+a^{2}\right)=\mu,
+\label{eq:horizon}
+\end{equation}
+with $a$ the rotation parameter. Dimensions are compared through the
+dimensionless spin of \autoref{eq:chi},
+\begin{equation}
+\chi=a/\mu^{1/(D-3)}.
+\label{eq:chi}
+\end{equation}
+For $a=0$ the root of \autoref{eq:horizon} reduces to that of
+\autoref{eq:tangherlini}. The Smarr relation~\cite{smarr1973} of
+\autoref{eq:smarr},
+\begin{equation}
+(D-3)M=(D-2)\,(T_H S+\Omega_H J),
+\label{eq:smarr}
+\end{equation}
+with $\Omega_H$ the horizon angular velocity, is an independent check.
+\autoref{eq:horizon} predicts three cases. For $D=4$ a real root requires
+$\chi\le1/2$; for $D=5$ it reads $r^2=\mu-a^2$ and requires $\chi<1$; for
+$D\ge6$ the left side is continuous, zero at $r=0$ and unbounded, so a root
+exists for every $a$ (intermediate value theorem). The experiment checks that
+the code reproduces this pattern.
+
+\subsection{Hypotheses, variables and guardrails}
+\label{sec:hypotheses}
+
+The primary metric is $B(D)=1$ if a horizon exists at
+$\chi_{\mathrm{cap}}=4$, eight times the four-dimensional bound, and
+$B(D)=0$ otherwise. $H_0$: for every $D\in\{5,\dots,11\}$ the family has a
+finite spin bound as in $D=4$, so $B(D)=0$. $H_1$: for at least one such $D$
+there is no bound up to $\chi_{\mathrm{cap}}$, so $B(D)=1$ while $B(4)=0$. The
+decision rule is \autoref{eq:decision}:
+\begin{equation}
+\begin{split}
+\text{reject }H_0\iff{}& B(4)=0\;\wedge\;\exists D\ge5:\,B(D)=1\\
+&\wedge\;\text{guardrails pass.}
+\end{split}
+\label{eq:decision}
+\end{equation}
+\autoref{tab:params} summarises the parameters. The independent variables are $D\in\{4,\dots,11\}$, 41 values of $\chi$ in
+$[0,4]$ and the workload $N$; the dependent variables are horizon existence,
+$\chi_{\max}$ and latency; the controlled variables are $M=1$, one angular
+momentum, vacuum, a root tolerance of $10^{-14}$ and the software versions.
+The baseline is four-dimensional general relativity ($D=4$). Four guardrails
+must hold: (i) the normalised residual $|g(r_h)|/\mu\le10^{-10}$, with $g$ the
+difference of the two sides of \autoref{eq:horizon}; (ii) the relative Smarr
+error $\le10^{-9}$; (iii) the $D=4$ baseline is reproduced ($r_h=2M$ and the Kerr
+bound $a=M$); (iv) the time per cell is $\le1000$\,ms. A violation gives a
+nonzero exit code and the conclusion is declared invalid.
+
+\begin{table}[t]
+\caption{Experimental parameters (variable roles and values).}
+\label{tab:params}
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Role & Value \\
+\midrule
+Dimension $D$ & independent & $4,\dots,11$ \\
+Spin $\chi$ & independent & 41 values in $[0,4]$ \\
+Workload $N$ & independent & $2\,000$--$100\,000$ (6 levels) \\
+Horizon existence, $\chi_{\max}$ & dependent & $B(D)$, grid maximum \\
+Latency $p_{50},p_{95},p_{99}$ & dependent & ms, per cell \\
+Mass, spin count, vacuum & controlled & $M=1$, one $J$ \\
+Root tolerance & controlled & $10^{-14}$ \\
+Warm-up / timed runs & controlled & \NWarmup{} / \NRepeats{} \\
+Bootstrap & controlled & \NBoot{} resamples, seed \BootSeed{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Testbed and measurement protocol}
+\label{sec:protocol}
+
+\autoref{fig:architecture} shows the testbed and the four metric collection
+points MP1--MP4. Roots are found with Brent's method~\cite{brent1973} as
+implemented in SciPy~\cite{virtanen2020} on NumPy~\cite{harris2020}. The
+\emph{evaluation run} covers all \NCellsFull{} cells ($8$ Tangherlini and
+$8\times41$ Myers--Perry); each stores the median of 30 timed repeats after 3
+warm-ups. The \emph{latency run} times the circular-orbit stability scan with
+$N$ radial grid points in $8\times6=\NCells{}$ cells of $D\times N$, each with
+\NWarmup{} warm-up and \NRepeats{} timed runs. Only the call itself lies between
+two \texttt{perf\_counter\_ns} reads, records are written after all timing,
+garbage collection is disabled during a cell, and the cell order is shuffled
+with a fixed seed ($42$).
+
+\begin{figure}[t]
+\centering
+\input{figures/architecture}
+\caption{Testbed architecture (arrows show the data flow; \texttt{collect.py}
+also calls \texttt{physics.py}). Metric collection points: MP1 latency and peak
+memory per cell, MP2 guardrails, MP3 one timed record per run, MP4 warm-up filter
+and statistics.}
+\label{fig:architecture}
+\end{figure}
+
+The procedure for one evaluation cell is as follows. (1) Compute $\mu$ from $M$
+and $D$ with \autoref{eq:tangherlini}. (2) Set $a=\chi\,\mu^{1/(D-3)}$ using
+\autoref{eq:chi}. (3) Bracket the root of $g(r)=r^{D-5}(r^2+a^2)-\mu$ on
+$[\epsilon,\mu^{1/(D-3)}]$; if $g$ does not change sign, no horizon exists and
+the cell records $B=0$. (4) Otherwise refine $r_h$ with Brent's method and
+record the residual, the Smarr error and the elapsed time. (5) Aggregate over
+the spin grid to obtain $\chi_{\max}$ and $B(D)$. For $D=4$ the lower end of
+the bracket is $a$, because the outer horizon of the Kerr solution lies at
+$r_h\ge a$.
+
+\subsection{Statistics and reproducibility}
+\label{sec:stats}
+
+Warm-up runs are discarded. We report the median and the percentiles $p_{95}$
+and $p_{99}$ with 95\,\% percentile-bootstrap intervals~\cite{efron1979}
+(\NBoot{} resamples, seed \BootSeed{}). Outliers are only flagged by Tukey's
+fences $[Q_1-1.5\,\mathrm{IQR},\,Q_3+1.5\,\mathrm{IQR}]$~\cite{tukey1977}
+and never removed. Python 3.13, NumPy 2.5.3, SciPy 1.18.1, pandas 3.0.5 and
+matplotlib 3.11.2 are pinned to exact versions; parameters live in one
+configuration file, and unit tests, continuous integration and a container
+recipe~\cite{boettiger2015} complete the package. The latency run was executed
+\InDocker{} a container on \HwCpu{} (\HwCores{} logical CPUs, \HwPlatform{},
+memory \HwRam{}, commit \texttt{\GitCommit{}}).

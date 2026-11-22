@@ -1,0 +1,30 @@
+\section{Limitations and Conclusion}
+\label{sec:limits}
+
+\emph{Internal validity.} The latency was measured on a shared virtual machine
+(\HwCores{} logical CPUs) with no pinning of CPU frequency, so absolute values and
+the non-monotonic order of $D=8$--$10$ may reflect noise rather than
+algorithmic cost; guardrails, warm-up exclusion, shuffled order and bootstrap
+intervals reduce but cannot remove this threat~\cite{wohlin2012}. \emph{External
+validity.} The study covers vacuum, single-spin solutions with $D\le11$ on one
+software stack; multi-spin, charged or dynamical black holes, and other
+hardware, may behave differently. \emph{Construct validity.} $B(D)$ tests
+horizon existence at a finite spin cap $\chi_{\mathrm{cap}}=4$, which is a proxy
+for the absence of a bound, and a horizon in the exact solution does not imply
+stability.
+
+\emph{Conclusion validity.} The physical result is deterministic and
+analytically known, so the statistical machinery applies only to latency. With
+one run per cell and a single machine, the intervals describe measurement
+noise within that run, not variation between machines or days, and the reported
+ratios should be read as indicative. The literature sources were selected by
+the authors rather than by a systematic search, which may bias the synthesis
+toward well-known references.
+
+In answer to the research questions, the literature agrees (RQ1, RQ2) that
+the horizon structure and orbital properties change with $D$; the experiment
+rejects $H_0$ with all guardrails passed (RQ3) and suggests a moderate,
+non-monotonic increase of orbit-scan latency with $D$ (RQ4). Future work
+includes multi-spin Myers--Perry solutions, a stability analysis of ultraspinning
+black holes, repetition on several machines, and an independent cross-check
+against a computer-algebra derivation.

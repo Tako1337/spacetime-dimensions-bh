@@ -1,0 +1,89 @@
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Experimental setup}
+
+All results come from the protocol of \autoref{sec:protocol}, run once with the
+fixed seed on a single machine, so no inferential test is applied to the
+physical outcome, which is deterministic. The guardrails of
+\autoref{sec:hypotheses} passed in all \NCellsFull{} cells: the maximum
+normalised residual was \GrResidual{} (limit \GrResidualLimit), the maximum Smarr
+error \GrSmarr{} (limit \GrSmarrLimit), the slowest cell took
+\GrLatency\,ms (limit \GrLatencyLimit\,ms), and the $D=4$ baseline was \GrBaseline.
+
+\subsection{Physical results}
+
+\autoref{tab:physics} lists the outcome per dimension. The primary metric is
+$B(4)=B(5)=0$ and $B(D)=1$ for $D=6,\dots,11$, so by \autoref{eq:decision}
+$H_0$ is rejected. The grid maxima $\chi_{\max}=0.5$ for $D=4$ and $1.0$ for
+$D=5$ coincide with the analytic bounds of \autoref{sec:models}. The photon
+sphere shrinks from $1.500\,r_h$ ($D=4$) to $1.223\,r_h$ ($D=11$), and the
+Hawking temperature of a black hole of fixed mass grows by a factor of about
+19 over the same range. A stable circular orbit exists only for $D=4$, in line
+with Tangherlini's observation~\cite{tangherlini1963} that such orbits are
+absent in higher dimensions.
+
+\input{tables/tab_physics}
+
+Within our experimental envelope the results suggest that the qualitative
+difference between $D=5$ and $D\ge6$ is a property of the horizon equation
+itself, not of the numerics: \autoref{eq:horizon} has a root for every spin when
+$D\ge6$. This agrees with the literature on ultraspinning
+solutions~\cite{emparan2008,emparan2003}. The outcome is a verification of
+known analytic facts and says nothing about whether extra dimensions exist.
+
+\subsection{Interpretation}
+
+\autoref{fig:horizon} shows the mechanism: the normalised horizon radius
+reaches zero at a finite spin for $D=4$ and $D=5$, whereas for $D\ge6$ the
+curves stay positive across the whole range. Three observations stand out. First, the contrast between $D=5$ and $D=6$ is
+sharp: at $D=5$ the horizon radius satisfies $r_h^2=\mu-a^2$ and vanishes at
+$\chi=1$, while at $D=6$ the product $r(r^2+a^2)$ grows without bound, so the
+horizon only shifts inwards as $a$ increases. Second, the dependence on the cap is
+benign: any cap above $\chi=1$ gives the same $B(D)$ for all $D$, so the
+conclusion does not hinge on the choice $\chi_{\mathrm{cap}}=4$, although the
+cap is a finite proxy for an unbounded range. Third, the baseline check matters:
+$B(4)=0$ with $\chi_{\max}=0.5$ is the Kerr bound written in the normalisation of
+\autoref{eq:chi}, and it fixes the factor of two that distinguishes this
+normalisation from the usual $a/M$ of four-dimensional texts. Results suggest
+that without the baseline a normalisation error of this kind would go unnoticed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_horizon}
+\caption{Horizon radius relative to its non-rotating value against the
+dimensionless spin $\chi$, for selected dimensions $D$. The $D=4$ and $D=5$ curves
+end at $\chi=1/2$ and $\chi=1$.}
+\label{fig:horizon}
+\end{figure}
+
+Compared with the baseline, the higher-dimensional cases differ in two
+respects that the experiment can separate. The physical outcome changes
+qualitatively at $D=6$, while the computational cost changes gradually; the two
+should therefore not be conflated, because the cost reflects the grid and the
+number of root-finding steps and not the physics. A reader who wants the
+conclusion of the paper in one line can take $B(D)$ from \autoref{tab:physics} and
+the guardrail margins above as the evidence for it.
+
+\subsection{Computational cost}
+
+\autoref{tab:latency} and \autoref{fig:latency} report the orbit-scan latency.
+At $N=\NRef$ the median latency of $D\ge5$ is \RatioMin{}--\RatioMax{} times the
+baseline, so results suggest that cost increases with $D$ in this range, but not
+monotonically: $D=9$ and $D=10$ are faster than $D=8$. The baseline slope of
+\SlopeBase{} on log--log axes indicates sub-linear scaling at small $N$, where
+fixed overhead dominates. Discarded warm-up runs were on median \WarmRatioMed{}
+times slower than steady state (up to \WarmRatioMax), which justifies excluding
+them. The $p_{99}$ is about \TailMedian{} times the median at most points
+(maximum \TailMax), and \OutlierPct\,\% of the observations were flagged by
+Tukey's fences and kept.
+
+\input{tables/tab_latency}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_latency}
+\caption{Median orbit-scan latency against workload $N$ (log--log) with 95\,\%
+bootstrap bands, one line per dimension $D$.}
+\label{fig:latency}
+\end{figure}
