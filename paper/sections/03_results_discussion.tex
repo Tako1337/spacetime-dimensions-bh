@@ -71,8 +71,8 @@ the guardrail margins above as the evidence for it.
 At $N=\NRef$ the median latency of $D\ge5$ is \RatioMin{}--\RatioMax{} times the
 baseline, so results suggest that cost increases with $D$ in this range, but not
 monotonically: $D=9$ and $D=10$ are faster than $D=8$. The baseline slope of
-\SlopeBase{} on log--log axes indicates sub-linear scaling at small $N$, where
-fixed overhead dominates. Discarded warm-up runs were on median \WarmRatioMed{}
+\SlopeBase{} on log--log axes indicates approximately linear scaling across the
+observed workload range. Discarded warm-up runs were on median \WarmRatioMed{}
 times slower than steady state (up to \WarmRatioMax), which justifies excluding
 them. The $p_{99}$ is about \TailMedian{} times the median at most points
 (maximum \TailMax), and \OutlierPct\,\% of the observations were flagged by
